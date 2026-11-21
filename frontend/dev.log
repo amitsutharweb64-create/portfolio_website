@@ -1,0 +1,24 @@
+
+> developer-portfolio@0.1.0 dev
+> next dev
+
+▲ Next.js 16.3.4 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://10.174.43.66:3000
+- Environments: .env.local
+✓ Ready in 1670ms
+✓ Running next.config.mjs took 41ms
+Creating turbopack project { dir: 'D:\\developer-portfolio-main\\frontend', testMode: true }
+
+ GET / 200 in 1271ms (next.js: 500ms, application-code: 771ms)
+ GET / 200 in 585ms (next.js: 222ms, application-code: 363ms)
+ GET / 200 in 39ms (next.js: 13ms, application-code: 26ms)
+ GET / 200 in 30ms (next.js: 14ms, application-code: 16ms)
+ GET / 200 in 37ms (next.js: 19ms, application-code: 19ms)
+ GET / 200 in 112ms (next.js: 20ms, application-code: 92ms)
+ GET / 200 in 29ms (next.js: 12ms, application-code: 17ms)
+ GET / 200 in 32ms (next.js: 14ms, application-code: 18ms)
+ GET / 200 in 139ms (next.js: 14ms, application-code: 125ms)
+ GET /resume 200 in 1439ms (next.js: 1234ms, application-code: 205ms)
+ GET /admin/login 200 in 2.4s (next.js: 1741ms, proxy.ts: 559ms, application-code: 143ms)
+ GET / 200 in 243ms (next.js: 112ms, application-code: 131ms)

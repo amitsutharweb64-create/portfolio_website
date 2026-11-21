@@ -1,0 +1,805 @@
+[browser] A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <HotReload globalError={[...]} webSocket={WebSocket} staticIndicatorState={{pathname:null, ...}}>
+      <AppDevOverlayErrorBoundary globalError={[...]}>
+        <ReplaySsrOnlyErrors>
+        <DevRootHTTPAccessFallbackBoundary>
+          <HTTPAccessFallbackBoundary notFound={<NotAllowedRootHTTPFallbackError>}>
+            <HTTPAccessFallbackErrorBoundary pathname="/" notFound={<NotAllowedRootHTTPFallbackError>} ...>
+              <RedirectBoundary>
+                <RedirectErrorBoundary router={{...}}>
+                  <Head headCacheNode={{rsc:{...}, ...}}>
+                    <__next_viewport_boundary__>
+                    <MetadataWrapper>
+                      <div
+                        hidden={true}
+-                       bis_skin_checked="1"
+                      >
+                  <__next_root_layout_boundary__>
+                    <SegmentViewNode type="layout" pagePath="layout.jsx">
+                      <SegmentTrieNode>
+                      <link>
+                      <script>
+                      <RootLayout>
+                        <html lang="en" data-theme="dark" suppressHydrationWarning={true}>
+                          <body
+                            className="antialiased"
+-                           __processed_3950c556-f9e1-4613-a5d2-760d7cb328b2__="true"
+-                           bis_register="W3sibWFzdGVyIjp0cnVlLCJleHRlbnNpb25JZCI6ImVwcGlvY2VtaG1ubGJoanBsY2drb2ZjaWll..."
+                          >
+                            <Script>
+                            ...
+                              <script>
+                              <PublicLayout>
+                                <SiteEntryLoader brandLabel="Aditya Kum...">
+                                  <div
+                                    inert={true}
+                                    aria-hidden={true}
+                                    className="invisible min-h-svh"
+-                                   bis_skin_checked="1"
+                                  >
+                                    <Navbar profile={{...}} defaultTheme="dark">
+                                      <header className={"\n      ..."}>
+                                        <a>
+                                        <div
+                                          className={"\n          pointer-events-auto\n          mx-auto\n          f..."}
+-                                         bis_skin_checked="1"
+                                        >
+                                          <LinkComponent>
+                                          <Navigation>
+                                          <div
+                                            className="flex shrink-0 items-center gap-2"
+-                                           bis_skin_checked="1"
+                                          >
+                                            <LinkComponent>
+                                            <div
+                                              className="hidden min-[1152px]:block"
+-                                             bis_skin_checked="1"
+                                            >
+                                            <MobileMenu desktop={true}>
+                                              <div
+                                                ref={{current:null}}
+                                                className="relative hidden min-[1152px]:block"
+                                                onBlur={function onBlur}
+                                                onKeyDown={function onKeyDown}
+-                                               bis_skin_checked="1"
+                                              >
+                                            <MobileMenu>
+                                              <div
+                                                ref={{current:null}}
+                                                className="relative min-[1152px]:hidden"
+                                                onBlur={function onBlur}
+                                                onKeyDown={function onKeyDown}
+-                                               bis_skin_checked="1"
+                                              >
+                                    ...
+                                  <div
+                                    role="status"
+                                    aria-live="polite"
+                                    aria-label="Loading portfolio"
+                                    className="fixed inset-0 z-[9999] flex min-h-[100svh] w-screen overflow-hidden bg-..."
+-                                   bis_skin_checked="1"
+                                  >
+                                    <div
+                                      aria-hidden="true"
+                                      className="absolute inset-0 bg-[radial-gradient(circle_at_50%_44%,rgba(197,31,50..."
+-                                     bis_skin_checked="1"
+                                    >
+                                    <div
+                                      className="relative mx-auto flex min-h-[calc(100svh-2.5rem)] w-full max-w-5xl fl..."
+-                                     bis_skin_checked="1"
+                                    >
+                                      <header>
+                                      <main className="flex flex-...">
+                                        <div
+                                          className="grid h-16 w-16 place-items-center rounded-full border border-whit..."
+-                                         bis_skin_checked="1"
+                                        >
++                                         A
+                                        ...
+                                      <footer className="mx-auto w-...">
+                                        <div
+                                          className="flex items-center justify-center gap-2"
+-                                         bis_skin_checked="1"
+                                        >
+                                        ...
+                  ...
+ 
+[browser] A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <ErrorBoundary errorComponent={undefined} errorStyles={undefined} errorScripts={undefined}>
+      <LoadingBoundary name="(public)/" loading={[...]}>
+        <Suspense name="(public)/" fallback={<Fragment>}>
+          <HTTPAccessFallbackBoundary notFound={{...}} forbidden={undefined} unauthorized={undefined}>
+            <HTTPAccessFallbackErrorBoundary pathname="/" notFound={{...}} forbidden={undefined} unauthorized={undefined} ...>
+              <RedirectBoundary>
+                <RedirectErrorBoundary router={{...}}>
+                  <InnerLayoutRouter url="/" tree={[...]} params={{}} cacheNode={{rsc:{...}, ...}} segmentPath={[...]} ...>
+                    <SegmentViewNode type="page" pagePath="(public)/p...">
+                      <SegmentTrieNode>
+                      <HomePage>
+                        <main id="main-content" tabIndex={-1}>
+                          <Suspense>
+                          <Suspense>
+                          <Suspense>
+                          <Suspense>
+                          <Suspense>
+                          <Suspense>
+                          <Footer>
+                            <footer className={"\n      ..."}>
+                              <div
+                                className={"\n          mx-auto\n          max-w-[1400px]\n          px-5\n          ..."}
+-                               bis_skin_checked="1"
+                              >
+                                <div
+                                  className={"\n            flex\n            flex-col\n            gap-8\n          ..."}
+-                                 bis_skin_checked="1"
+                                >
+                                  <div
+-                                   bis_skin_checked="1"
+                                  >
+                                  ...
+                                <div
+                                  className={"\n            flex\n            items-center\n            justify-betwe..."}
+-                                 bis_skin_checked="1"
+                                >
+                    ...
+                  ...
+ 
+[browser] A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <LoadingBoundary name="(public)/" loading={[...]}>
+      <Suspense name="(public)/" fallback={<Fragment>}>
+        <HTTPAccessFallbackBoundary notFound={{...}} forbidden={undefined} unauthorized={undefined}>
+          <HTTPAccessFallbackErrorBoundary pathname="/" notFound={{...}} forbidden={undefined} unauthorized={undefined} ...>
+            <RedirectBoundary>
+              <RedirectErrorBoundary router={{...}}>
+                <InnerLayoutRouter url="/" tree={[...]} params={{}} cacheNode={{rsc:{...}, ...}} segmentPath={[...]} ...>
+                  <SegmentViewNode type="page" pagePath="(public)/p...">
+                    <SegmentTrieNode>
+                    <HomePage>
+                      <main id="main-content" tabIndex={-1}>
+                        <Suspense fallback={{...}}>
+                          <Hero>
+                            <section id="home" className="relative i...">
+                              <HeroBackground>
+                                <div
+                                  ref={{current:null}}
+                                  aria-hidden="true"
+                                  className="hero-media absolute inset-0 z-0 overflow-hidden bg-[radial-gradient(circl..."
+-                                 bis_skin_checked="1"
+                                >
+                              <HeroContent>
+                                <div
+                                  className={"\n        relative z-10\n        w-full max-w-xl\n\n        pt-[clamp(6..."}
+-                                 bis_skin_checked="1"
+                                >
+                                  <p>
+                                  <h1>
+                                  <p>
+                                  <p>
+                                  <div
+                                    className={"\n          mt-6\n          flex\n          flex-wrap\n          gap-..."}
+-                                   bis_skin_checked="1"
+                                  >
+                          <About>
+                            <section id="about" aria-labelledby="about-heading" className="relative i...">
+                              <div
+                                aria-hidden="true"
+                                className="pointer-events-none absolute -right-32 top-0 -z-10 h-80 w-80 rounded-full b..."
+-                               bis_skin_checked="1"
+                              >
+                              <div
+                                aria-hidden="true"
+                                className="pointer-events-none absolute -left-24 bottom-0 -z-10 h-64 w-64 rounded-full..."
+-                               bis_skin_checked="1"
+                              >
+                              <div
+                                className="mx-auto grid w-full max-w-7xl items-center gap-8 md:grid-cols-[0.72fr_1.28f..."
+-                               bis_skin_checked="1"
+                              >
+                                <div
+                                  className="relative mx-auto w-full max-w-[240px] md:max-w-[300px] min-[1152px]:mx-0 ..."
+-                                 bis_skin_checked="1"
+                                >
+                                  <div
+                                    aria-hidden="true"
+                                    className="absolute -left-4 top-7 h-[82%] w-[92%] -rotate-[4deg] rounded-[30px] bg..."
+-                                   bis_skin_checked="1"
+                                  >
+                                  <div
+                                    aria-hidden="true"
+                                    className="absolute inset-x-8 bottom-0 h-32 rounded-full bg-[var(--primary)]/[0.08..."
+-                                   bis_skin_checked="1"
+                                  >
+                                  <div
+                                    className="relative rounded-[30px] border border-[var(--border)] bg-[var(--surface..."
+-                                   bis_skin_checked="1"
+                                  >
+                                    <div
+                                      className="relative aspect-[4/5] overflow-hidden rounded-[24px] bg-[var(--surface)]"
+-                                     bis_skin_checked="1"
+                                    >
+                                      <img>
+                                      <div
+                                        aria-hidden="true"
+                                        className="absolute inset-x-0 bottom-0 h-[42%] bg-gradient-to-t from-black/80 ..."
+-                                       bis_skin_checked="1"
+                                      >
+                                      <div
+                                        className="absolute left-4 top-4 inline-flex items-center gap-2 rounded-full b..."
+-                                       bis_skin_checked="1"
+                                      >
+                                      <div
+                                        className="absolute inset-x-0 bottom-0 p-5 sm:p-6"
+-                                       bis_skin_checked="1"
+                                      >
+                                  <div
+                                    aria-hidden="true"
+                                    className="absolute -right-5 top-[22%] hidden h-12 w-12 place-items-center rounded..."
+-                                   bis_skin_checked="1"
+                                  >
++                                   {"</>"}
+                                <div
+                                  className="min-w-0"
+-                                 bis_skin_checked="1"
+                                >
+                                  <div
+                                    className="mb-4 inline-flex items-center gap-2 rounded-full border border-[var(--p..."
+-                                   bis_skin_checked="1"
+                                  >
+                                  <h2>
+                                  <p>
+                                  <div
+                                    className="mt-5 grid grid-cols-1 gap-2 min-[360px]:grid-cols-3"
+-                                   bis_skin_checked="1"
+                                  >
+                                  <div
+                                    className="mt-4 grid grid-cols-1 gap-2 min-[360px]:grid-cols-2"
+-                                   bis_skin_checked="1"
+                                  >
+                                  <div
+                                    className="mt-5 flex flex-wrap gap-2.5"
+-                                   bis_skin_checked="1"
+                                  >
+                        ...
+                  ...
+                ...
+ 
+[browser] A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <Suspense name="(public)/" fallback={<Fragment>}>
+      <HTTPAccessFallbackBoundary notFound={{...}} forbidden={undefined} unauthorized={undefined}>
+        <HTTPAccessFallbackErrorBoundary pathname="/" notFound={{...}} forbidden={undefined} unauthorized={undefined} ...>
+          <RedirectBoundary>
+            <RedirectErrorBoundary router={{...}}>
+              <InnerLayoutRouter url="/" tree={[...]} params={{}} cacheNode={{rsc:{...}, ...}} segmentPath={[...]} ...>
+                <SegmentViewNode type="page" pagePath="(public)/p...">
+                  <SegmentTrieNode>
+                  <HomePage>
+                    <main id="main-content" tabIndex={-1}>
+                      <Suspense>
+                      <Suspense>
+                      <Suspense>
+                      <Suspense>
+                      <Suspense fallback={{...}}>
+                        <TestimonialsContent>
+                          <Testimonials items={[...]}>
+                            <section id="testimonials" className="relative o...">
+                              <div
+                                aria-hidden="true"
+                                className={"\n          pointer-events-none\n          absolute\n          left-1/2\n..."}
+-                               bis_skin_checked="1"
+                              >
+                              <div
+                                className="mx-auto max-w-[1400px]"
+-                               bis_skin_checked="1"
+                              >
+                                <div
+                                  className="mx-auto max-w-3xl text-center"
+-                                 bis_skin_checked="1"
+                                >
+                                <div
+                                  className="mx-auto mt-10 max-w-xl text-center sm:mt-12"
+-                                 bis_skin_checked="1"
+                                >
+                                <div
+                                  className="mx-auto mt-10 max-w-2xl rounded-2xl border border-white/[0.09] bg-white/[..."
+-                                 bis_skin_checked="1"
+                                >
+                      ...
+                ...
+              ...
+ 
+[browser] A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <Suspense name="(public)/" fallback={<Fragment>}>
+      <HTTPAccessFallbackBoundary notFound={{...}} forbidden={undefined} unauthorized={undefined}>
+        <HTTPAccessFallbackErrorBoundary pathname="/" notFound={{...}} forbidden={undefined} unauthorized={undefined} ...>
+          <RedirectBoundary>
+            <RedirectErrorBoundary router={{...}}>
+              <InnerLayoutRouter url="/" tree={[...]} params={{}} cacheNode={{rsc:{...}, ...}} segmentPath={[...]} ...>
+                <SegmentViewNode type="page" pagePath="(public)/p...">
+                  <SegmentTrieNode>
+                  <HomePage>
+                    <main id="main-content" tabIndex={-1}>
+                      <Suspense>
+                      <Suspense>
+                      <Suspense>
+                      <Suspense>
+                      <Suspense>
+                      <Suspense fallback={{...}}>
+                        <ContactContent>
+                          <Contact contact={{eyebrow:"C...", ...}} profile={{...}} socialLinks={[...]}>
+                            <section id="contact" aria-labelledby="contact-he..." className={"\n      ..."}>
+                              <div
+                                aria-hidden="true"
+                                className={"\n          pointer-events-none\n          absolute -right-48 top-1/4 -z-..."}
+-                               bis_skin_checked="1"
+                              >
+                              <div
+                                aria-hidden="true"
+                                className={"\n          pointer-events-none\n          absolute -bottom-60 -left-48 -..."}
+-                               bis_skin_checked="1"
+                              >
+                              <div
+                                className="mx-auto w-full max-w-7xl"
+-                               bis_skin_checked="1"
+                              >
+                                <div
+                                  className={"\n            grid gap-8\n            min-[900px]:grid-cols-[0.9fr_1.1f..."}
+-                                 bis_skin_checked="1"
+                                >
+                                  <div
+                                    className="lg:pt-4"
+-                                   bis_skin_checked="1"
+                                  >
+                                    <div
+                                      className="flex items-center gap-3"
+-                                     bis_skin_checked="1"
+                                    >
+                                    <h2>
+                                    <p>
+                                    <div
+                                      className="mt-6 flex items-center gap-3"
+-                                     bis_skin_checked="1"
+                                    >
+                                    <div
+                                      className="mt-7 border-t border-[var(--border)]"
+-                                     bis_skin_checked="1"
+                                    >
+                                      <div
+                                        className={"\n                  flex items-center gap-4\n                  bo..."}
+-                                       bis_skin_checked="1"
+                                      >
+                                        <div
+                                          className={"\n                    grid h-10 w-10 shrink-0\n                ..."}
+-                                         bis_skin_checked="1"
+                                        >
+                                        <div
+                                          className="min-w-0 flex-1"
+-                                         bis_skin_checked="1"
+                                        >
+                                        ...
+                                      <div
+                                        className="flex items-center gap-4 py-5"
+-                                       bis_skin_checked="1"
+                                      >
+                                        <div
+                                          className={"\n                    grid h-10 w-10 shrink-0\n                ..."}
+-                                         bis_skin_checked="1"
+                                        >
+                                        <div
+-                                         bis_skin_checked="1"
+                                        >
+                                  <div
+                                    className={"\n              relative overflow-hidden\n              rounded-[30px..."}
+-                                   bis_skin_checked="1"
+                                  >
+                                    <div
+                                      aria-hidden="true"
+                                      className={"\n                absolute left-8 right-8 top-0\n                h-..."}
+-                                     bis_skin_checked="1"
+                                    >
+                                    <div
+                                      aria-hidden="true"
+                                      className={"\n                pointer-events-none\n                absolute -ri..."}
+-                                     bis_skin_checked="1"
+                                    >
+                                    <div
+                                      className="relative"
+-                                     bis_skin_checked="1"
+                                    >
+                                      <div
+-                                       bis_skin_checked="1"
+                                      >
+                                      <form onSubmit={function handleSubmit} className="mt-6">
+                                        <div
+                                          className="absolute -left-[9999px] top-auto h-px w-px overflow-hidden"
+                                          aria-hidden="true"
+-                                         bis_skin_checked="1"
+                                        >
+                                        <div
+                                          className="grid gap-4 sm:grid-cols-2"
+-                                         bis_skin_checked="1"
+                                        >
+                                        <label>
+                                        <label className="mt-5 block">
+                                          <div
+                                            className="flex items-center justify-between gap-4"
+-                                           bis_skin_checked="1"
+                                          >
+                                          ...
+                                        <div
+                                          className={"\n                    mt-5 flex flex-col gap-3\n               ..."}
+-                                         bis_skin_checked="1"
+                                        >
+                      ...
+                ...
+              ...
+ 
+[browser] A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <HotReload globalError={[...]} webSocket={WebSocket} staticIndicatorState={{pathname:null, ...}}>
+      <AppDevOverlayErrorBoundary globalError={[...]}>
+        <ReplaySsrOnlyErrors>
+        <DevRootHTTPAccessFallbackBoundary>
+          <HTTPAccessFallbackBoundary notFound={<NotAllowedRootHTTPFallbackError>}>
+            <HTTPAccessFallbackErrorBoundary pathname="/resume" notFound={<NotAllowedRootHTTPFallbackError>} ...>
+              <RedirectBoundary>
+                <RedirectErrorBoundary router={{...}}>
+                  <Head headCacheNode={{rsc:{...}, ...}}>
+                    <__next_viewport_boundary__>
+                    <MetadataWrapper>
+                      <div
+                        hidden={true}
+-                       bis_skin_checked="1"
+                      >
+                  <__next_root_layout_boundary__>
+                    <SegmentViewNode type="layout" pagePath="layout.jsx">
+                      <SegmentTrieNode>
+                      <link>
+                      <script>
+                      <RootLayout>
+                        <html lang="en" data-theme="dark" suppressHydrationWarning={true}>
+                          <body
+                            className="antialiased"
+-                           __processed_3d0be2c3-9ca0-411b-a12f-e91789a1039f__="true"
+-                           bis_register="W3sibWFzdGVyIjp0cnVlLCJleHRlbnNpb25JZCI6ImVwcGlvY2VtaG1ubGJoanBsY2drb2ZjaWll..."
+                          >
+                            <Script>
+                            ...
+                              <script>
+                              <PublicLayout>
+                                <SiteEntryLoader brandLabel="Aditya Kum...">
+                                  <div
+                                    inert={true}
+                                    aria-hidden={true}
+                                    className="invisible min-h-svh"
+-                                   bis_skin_checked="1"
+                                  >
+                                    <Navbar profile={{...}} defaultTheme="dark">
+                                      <header className={"\n      ..."}>
+                                        <a>
+                                        <div
+                                          className={"\n          pointer-events-auto\n          mx-auto\n          f..."}
+-                                         bis_skin_checked="1"
+                                        >
+                                          <LinkComponent>
+                                          <Navigation>
+                                          <div
+                                            className="flex shrink-0 items-center gap-2"
+-                                           bis_skin_checked="1"
+                                          >
+                                            <LinkComponent>
+                                            <div
+                                              className="hidden min-[1152px]:block"
+-                                             bis_skin_checked="1"
+                                            >
+                                            <MobileMenu desktop={true}>
+                                              <div
+                                                ref={{current:null}}
+                                                className="relative hidden min-[1152px]:block"
+                                                onBlur={function onBlur}
+                                                onKeyDown={function onKeyDown}
+-                                               bis_skin_checked="1"
+                                              >
+                                            <MobileMenu>
+                                              <div
+                                                ref={{current:null}}
+                                                className="relative min-[1152px]:hidden"
+                                                onBlur={function onBlur}
+                                                onKeyDown={function onKeyDown}
+-                                               bis_skin_checked="1"
+                                              >
+                                    ...
+                                  <div
+                                    role="status"
+                                    aria-live="polite"
+                                    aria-label="Loading portfolio"
+                                    className="fixed inset-0 z-[9999] flex min-h-[100svh] w-screen overflow-hidden bg-..."
+-                                   bis_skin_checked="1"
+                                  >
+                                    <div
+                                      aria-hidden="true"
+                                      className="absolute inset-0 bg-[radial-gradient(circle_at_50%_44%,rgba(197,31,50..."
+-                                     bis_skin_checked="1"
+                                    >
+                                    <div
+                                      className="relative mx-auto flex min-h-[calc(100svh-2.5rem)] w-full max-w-5xl fl..."
+-                                     bis_skin_checked="1"
+                                    >
+                                      <header>
+                                      <main className="flex flex-...">
+                                        <div
+                                          className="grid h-16 w-16 place-items-center rounded-full border border-whit..."
+-                                         bis_skin_checked="1"
+                                        >
++                                         A
+                                        ...
+                                      <footer className="mx-auto w-...">
+                                        <div
+                                          className="flex items-center justify-center gap-2"
+-                                         bis_skin_checked="1"
+                                        >
+                                        ...
+                  ...
+ 
+[browser] A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <RenderFromTemplateContext>
+      <ScrollAndMaybeFocusHandler cacheNode={{rsc:{...}, ...}}>
+        <InnerScrollHandlerNew focusAndScrollRef={{scrollRef:null, ...}} cacheNode={{rsc:{...}, ...}}>
+          <ErrorBoundary errorComponent={undefined} errorStyles={undefined} errorScripts={undefined}>
+            <LoadingBoundary name="resume/" loading={null}>
+              <HTTPAccessFallbackBoundary notFound={undefined} forbidden={undefined} unauthorized={undefined}>
+                <RedirectBoundary>
+                  <RedirectErrorBoundary router={{...}}>
+                    <InnerLayoutRouter url="/resume" tree={[...]} params={{}} cacheNode={{rsc:{...}, ...}} ...>
+                      <SegmentViewNode type="page" pagePath="(public)/r...">
+                        <SegmentTrieNode>
+                        <ResumePage>
+                          <main className="min-h-scre...">
+                            <div
+                              className="mx-auto max-w-5xl"
+-                             bis_skin_checked="1"
+                            >
+                              <div
+                                className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"
+-                               bis_skin_checked="1"
+                              >
+                              <ResumeDocument>
+                                <ResumeSkeleton>
+                                  <article aria-label="Loading re..." className="mx-auto ma...">
+                                    <div
+                                      className="mx-auto h-10 w-64 rounded bg-zinc-200"
+-                                     bis_skin_checked="1"
+                                    >
+                                    <div
+                                      className="mx-auto mt-3 h-5 w-96 max-w-full rounded bg-zinc-100"
+-                                     bis_skin_checked="1"
+                                    >
+                                    <div
+                                      className="mt-8 space-y-4"
+-                                     bis_skin_checked="1"
+                                    >
+                                      <div
+                                        className="space-y-2"
+-                                       bis_skin_checked="1"
+                                      >
+                                        <div
+                                          className="h-4 w-40 rounded bg-zinc-200"
+-                                         bis_skin_checked="1"
+                                        >
+                                        <div
+                                          className="h-3 w-full rounded bg-zinc-100"
+-                                         bis_skin_checked="1"
+                                        >
+                                        <div
+                                          className="h-3 w-4/5 rounded bg-zinc-100"
+-                                         bis_skin_checked="1"
+                                        >
+                                      <div
+                                        className="space-y-2"
+-                                       bis_skin_checked="1"
+                                      >
+                                        <div
+                                          className="h-4 w-40 rounded bg-zinc-200"
+-                                         bis_skin_checked="1"
+                                        >
+                                        <div
+                                          className="h-3 w-full rounded bg-zinc-100"
+-                                         bis_skin_checked="1"
+                                        >
+                                        <div
+                                          className="h-3 w-4/5 rounded bg-zinc-100"
+-                                         bis_skin_checked="1"
+                                        >
+                                      <div
+                                        className="space-y-2"
+-                                       bis_skin_checked="1"
+                                      >
+                                        <div
+                                          className="h-4 w-40 rounded bg-zinc-200"
+-                                         bis_skin_checked="1"
+                                        >
+                                        <div
+                                          className="h-3 w-full rounded bg-zinc-100"
+-                                         bis_skin_checked="1"
+                                        >
+                                        <div
+                                          className="h-3 w-4/5 rounded bg-zinc-100"
+-                                         bis_skin_checked="1"
+                                        >
+                                      <div
+                                        className="space-y-2"
+-                                       bis_skin_checked="1"
+                                      >
+                                        <div
+                                          className="h-4 w-40 rounded bg-zinc-200"
+-                                         bis_skin_checked="1"
+                                        >
+                                        <div
+                                          className="h-3 w-full rounded bg-zinc-100"
+-                                         bis_skin_checked="1"
+                                        >
+                                        <div
+                                          className="h-3 w-4/5 rounded bg-zinc-100"
+-                                         bis_skin_checked="1"
+                                        >
+                                      <div
+                                        className="space-y-2"
+-                                       bis_skin_checked="1"
+                                      >
+                                        <div
+                                          className="h-4 w-40 rounded bg-zinc-200"
+-                                         bis_skin_checked="1"
+                                        >
+                                        <div
+                                          className="h-3 w-full rounded bg-zinc-100"
+-                                         bis_skin_checked="1"
+                                        >
+                                        <div
+                                          className="h-3 w-4/5 rounded bg-zinc-100"
+-                                         bis_skin_checked="1"
+                                        >
+                                      <div
+                                        className="space-y-2"
+-                                       bis_skin_checked="1"
+                                      >
+                                        <div
+                                          className="h-4 w-40 rounded bg-zinc-200"
+-                                         bis_skin_checked="1"
+                                        >
+                                        <div
+                                          className="h-3 w-full rounded bg-zinc-100"
+-                                         bis_skin_checked="1"
+                                        >
+                                        <div
+                                          className="h-3 w-4/5 rounded bg-zinc-100"
+-                                         bis_skin_checked="1"
+                                        >
+                      ...
+                    ...
+          ...
+ 
+[browser] A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <HotReload globalError={[...]} webSocket={WebSocket} staticIndicatorState={{pathname:null, ...}}>
+      <AppDevOverlayErrorBoundary globalError={[...]}>
+        <ReplaySsrOnlyErrors>
+        <DevRootHTTPAccessFallbackBoundary>
+          <HTTPAccessFallbackBoundary notFound={<NotAllowedRootHTTPFallbackError>}>
+            <HTTPAccessFallbackErrorBoundary pathname="/admin/login" notFound={<NotAllowedRootHTTPFallbackError>} ...>
+              <RedirectBoundary>
+                <RedirectErrorBoundary router={{...}}>
+                  <Head headCacheNode={{rsc:{...}, ...}}>
+                    <__next_viewport_boundary__>
+                    <MetadataWrapper>
+                      <div
+                        hidden={true}
+-                       bis_skin_checked="1"
+                      >
+                  <__next_root_layout_boundary__>
+                    <SegmentViewNode type="layout" pagePath="layout.jsx">
+                      <SegmentTrieNode>
+                      <link>
+                      <script>
+                      <RootLayout>
+                        <html lang="en" data-theme="dark" suppressHydrationWarning={true}>
+                          <body
+                            className="antialiased"
+-                           __processed_e00294c4-0501-41d3-b4ed-9fb89cd4060c__="true"
+-                           bis_register="W3sibWFzdGVyIjp0cnVlLCJleHRlbnNpb25JZCI6ImVwcGlvY2VtaG1ubGJoanBsY2drb2ZjaWll..."
+                          >
+                  ...
+ 
+[browser] Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
