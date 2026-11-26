@@ -27,7 +27,7 @@ A complete, production-ready, futuristic 3D animated portfolio and content manag
 - **Experience & Education CRUD**: Add, edit, and delete milestones.
 - **Certifications CRUD**: Manage credentials and verification links.
 - **Inquiries Inbox**: View contact messages sent from the public website in real time, mark as read, or delete.
-- **Media Uploads**: Built-in support for Cloudinary with an automatic local filesystem fallback. Uploaded asset URLs are portable across frontend hosts.
+- **Media Uploads**: Cloudinary-backed uploads in production, with a local filesystem fallback only during local development. Existing `/uploads/...` URLs remain supported.
 
 ---
 
@@ -137,4 +137,12 @@ VITE_API_URL=http://localhost:5001/api
    - `VITE_API_URL`: `https://your-backend-service.onrender.com/api`
 5. Click **Deploy**.
 
-Cloudinary must be configured for production uploads. The local fallback writes to the backend filesystem, which is not durable on most hosted services and can disappear after a restart or redeploy.
+Cloudinary must be configured for production uploads. All three variables are required: `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, and `CLOUDINARY_API_SECRET`. If one is missing, or Cloudinary rejects an upload, the API returns an error and does not silently write to the host filesystem. The previously saved image/PDF URL remains unchanged.
+
+### Migrating existing local uploads before redeploying
+
+1. While the current deployment is still online, make a backup of every reachable `/uploads/...` file (download them from `https://your-backend-host/uploads/<filename>`). Also download a copy of `backend/uploads` from your development machine if it contains files not on the host.
+2. In MongoDB, find profile, project, certificate, or other records that still contain `/uploads/...` URLs. Upload those backup files again through the admin panel after Cloudinary credentials are configured, then save the affected record so its URL is replaced with the returned Cloudinary URL.
+3. Confirm each replacement URL loads in an incognito window, then redeploy. Do not delete the old `/uploads` directory or records until the migration has been checked.
+
+The backend continues to serve existing `/uploads/...` files whenever they are present; this change only prevents new production uploads from being stored on ephemeral hosting disks.

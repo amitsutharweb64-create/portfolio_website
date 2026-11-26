@@ -15,6 +15,7 @@ export default function AdminDashboard() {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
+  const [projectImagePending, setProjectImagePending] = useState(false);
   const [toast, setToast] = useState(null);
 
   // Data states
@@ -130,6 +131,7 @@ export default function AdminDashboard() {
 
   const handleFileUpload = async (file, targetField) => {
     if (!file) return;
+    const savedProfile = profile;
     setUploading(true);
     try {
       const res = await adminService.uploadFile(file);
@@ -138,18 +140,19 @@ export default function AdminDashboard() {
           ...profile,
           [targetField]: res.url,
         };
-        setProfile(updatedProfile);
-
         if (targetField === 'avatarUrl') {
           setSaving(true);
-          const savedProfile = await adminService.updateProfile(updatedProfile);
-          setProfile(savedProfile);
+          const updatedSavedProfile = await adminService.updateProfile(updatedProfile);
+          setProfile(updatedSavedProfile);
           showToast('Avatar uploaded and saved successfully!');
         } else {
+          setProfile(updatedProfile);
           showToast(`File uploaded! URL set to ${targetField}. Click "Save Profile" to save it.`);
         }
       }
     } catch (err) {
+      // An upload or avatar auto-save failure must not replace the last saved URL.
+      setProfile(savedProfile);
       showToast('File upload failed: ' + err.message, 'error');
     } finally {
       setUploading(false);
@@ -170,15 +173,21 @@ export default function AdminDashboard() {
           : editingProject.technologies
       };
 
-      if (editingProject._id) {
-        const updated = await adminService.updateProject(editingProject._id, payload);
-        setProjects(prev => prev.map(p => p._id === updated._id ? updated : p));
-        showToast('Project updated successfully!');
-      } else {
-        const created = await adminService.createProject(payload);
-        setProjects(prev => [created, ...prev]);
-        showToast('New project created successfully!');
+      const savedProject = editingProject._id
+        ? await adminService.updateProject(editingProject._id, payload)
+        : await adminService.createProject(payload);
+
+      // Re-fetch after saving so the UI verifies the persisted image URL, the
+      // same value that will be shown after a browser refresh.
+      const refreshedProjects = await adminService.getProjects();
+      const refreshedProject = refreshedProjects.find((project) => project._id === savedProject._id);
+      if (!refreshedProject || refreshedProject.imageUrl !== payload.imageUrl) {
+        throw new Error('Project was saved, but its image URL could not be confirmed after refresh.');
       }
+
+      setProjects(refreshedProjects);
+      setProjectImagePending(false);
+      showToast('Project saved and image URL confirmed after refresh.');
       setEditingProject(null);
     } catch (err) {
       showToast('Failed to save project: ' + err.message, 'error');
@@ -741,16 +750,19 @@ export default function AdminDashboard() {
                 </p>
               </div>
               <button
-                onClick={() => setEditingProject({
-                  title: '',
-                  description: '',
-                  category: 'Full-Stack',
-                  technologies: 'React, Node.js, Express, MongoDB',
-                  imageUrl: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=80',
-                  liveUrl: '',
-                  githubUrl: '',
-                  featured: true
-                })}
+                onClick={() => {
+                  setProjectImagePending(false);
+                  setEditingProject({
+                    title: '',
+                    description: '',
+                    category: 'Full-Stack',
+                    technologies: 'React, Node.js, Express, MongoDB',
+                    imageUrl: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=80',
+                    liveUrl: '',
+                    githubUrl: '',
+                    featured: true
+                  });
+                }}
                 className="px-4 py-2 rounded-xl bg-[#a3e635] text-[#08090b] font-bold text-xs font-mono flex items-center gap-1.5 shadow-lg shadow-[#a3e635]/20 hover:bg-[#bef264] transition-colors cursor-pointer"
               >
                 <Plus className="w-4 h-4" />
@@ -815,10 +827,13 @@ export default function AdminDashboard() {
 
                       <div className="flex items-center gap-2">
                         <button
-                          onClick={() => setEditingProject({
-                            ...proj,
-                            technologies: Array.isArray(proj.technologies) ? proj.technologies.join(', ') : proj.technologies
-                          })}
+                          onClick={() => {
+                            setProjectImagePending(false);
+                            setEditingProject({
+                              ...proj,
+                              technologies: Array.isArray(proj.technologies) ? proj.technologies.join(', ') : proj.technologies
+                            });
+                          }}
                           className="p-1.5 rounded-lg bg-[#141822] text-zinc-300 hover:text-[#a3e635] border border-white/10 transition-colors cursor-pointer"
                         >
                           <Edit3 className="w-3.5 h-3.5" />
@@ -845,7 +860,10 @@ export default function AdminDashboard() {
                       {editingProject._id ? 'Edit Project' : 'Create New Project'}
                     </h3>
                     <button
-                      onClick={() => setEditingProject(null)}
+                    onClick={() => {
+                      setProjectImagePending(false);
+                      setEditingProject(null);
+                    }}
                       className="p-1.5 rounded-lg text-zinc-400 hover:text-white cursor-pointer"
                     >
                       <X className="w-5 h-5" />
@@ -944,7 +962,10 @@ export default function AdminDashboard() {
                         <input
                           type="text"
                           value={editingProject.imageUrl || ''}
-                          onChange={(e) => setEditingProject({ ...editingProject, imageUrl: e.target.value })}
+                          onChange={(e) => {
+                            setProjectImagePending(false);
+                            setEditingProject({ ...editingProject, imageUrl: e.target.value });
+                          }}
                           placeholder="Select an image below or enter URL"
                           className="flex-1 px-3 py-2 rounded-xl bg-[#0e1118] border border-white/10 text-xs text-white focus:outline-none focus:border-[#a3e635]"
                         />
@@ -963,6 +984,7 @@ export default function AdminDashboard() {
                                 const res = await adminService.uploadFile(file);
                                 if (res.url) {
                                   setEditingProject(prev => ({ ...prev, imageUrl: res.url }));
+                                  setProjectImagePending(true);
                                   showToast('Project image uploaded. Click Save Project to publish it.');
                                 }
                               } catch (err) {
@@ -974,6 +996,11 @@ export default function AdminDashboard() {
                           />
                         </label>
                       </div>
+                      {projectImagePending && (
+                        <p className="mt-2 text-xs font-mono text-amber-300">
+                          Image upload is complete, but it is not published yet. Click Save Project.
+                        </p>
+                      )}
                       {editingProject.imageUrl && (
                         <div className="mt-3 h-36 rounded-xl overflow-hidden border border-white/10 bg-[#141824]">
                           <img
@@ -993,7 +1020,10 @@ export default function AdminDashboard() {
                     <div className="flex justify-end gap-3 pt-4 border-t border-white/10">
                       <button
                         type="button"
-                        onClick={() => setEditingProject(null)}
+                        onClick={() => {
+                          setProjectImagePending(false);
+                          setEditingProject(null);
+                        }}
                         className="px-4 py-2 rounded-xl bg-[#141822] text-zinc-400 hover:text-white text-xs font-mono cursor-pointer"
                       >
                         Cancel

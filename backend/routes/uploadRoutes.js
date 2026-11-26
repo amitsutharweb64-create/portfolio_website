@@ -39,7 +39,18 @@ const upload = multer({
   fileFilter,
 });
 
-// @desc    Upload image or resume file (Cloudinary with local filesystem fallback)
+const isConfiguredValue = (value) => {
+  const normalized = value?.trim();
+  return Boolean(normalized) && !/^your_(cloud_name|api_key|api_secret)$/i.test(normalized);
+};
+
+const getMissingCloudinaryVariables = () => [
+  ['CLOUDINARY_CLOUD_NAME', process.env.CLOUDINARY_CLOUD_NAME],
+  ['CLOUDINARY_API_KEY', process.env.CLOUDINARY_API_KEY],
+  ['CLOUDINARY_API_SECRET', process.env.CLOUDINARY_API_SECRET],
+].filter(([, value]) => !isConfiguredValue(value)).map(([name]) => name);
+
+// @desc    Upload image or resume file (Cloudinary in production, local fallback in development)
 // @route   POST /api/upload
 // @access  Private (Admin only)
 router.post('/', protect, upload.single('file'), async (req, res) => {
@@ -52,11 +63,18 @@ router.post('/', protect, upload.single('file'), async (req, res) => {
     const folderName = isPdf ? 'portfolio_resumes' : 'portfolio_uploads';
     const resourceType = isPdf ? 'raw' : 'image';
 
-    const hasCloudinary =
-      process.env.CLOUDINARY_CLOUD_NAME &&
-      process.env.CLOUDINARY_CLOUD_NAME !== 'demo' &&
-      process.env.CLOUDINARY_API_KEY &&
-      process.env.CLOUDINARY_API_KEY !== '123456789012345';
+    const isProduction = process.env.NODE_ENV === 'production';
+    const missingCloudinaryVariables = getMissingCloudinaryVariables();
+    const hasCloudinary = missingCloudinaryVariables.length === 0;
+
+    // Hosted filesystems are often ephemeral. Never report a successful local
+    // upload in production because that URL can disappear after a restart.
+    if (isProduction && !hasCloudinary) {
+      return res.status(503).json({
+        success: false,
+        message: `Media upload is unavailable. Configure ${missingCloudinaryVariables.join(', ')} in the hosting dashboard and redeploy.`,
+      });
+    }
 
     // If Cloudinary is configured with real credentials, upload to cloud
     if (hasCloudinary) {
@@ -85,11 +103,19 @@ router.post('/', protect, upload.single('file'), async (req, res) => {
           bytes: result.bytes,
         });
       } catch (cloudErr) {
-        console.warn('Cloudinary upload failed, falling back to local storage:', cloudErr.message);
+        // Do not include provider details or credentials in a response/log.
+        console.error('Cloudinary upload failed. No file was saved locally in production.');
+
+        if (isProduction) {
+          return res.status(502).json({
+            success: false,
+            message: 'Cloudinary could not save this file. Your existing image or resume URL was not changed; please try again.',
+          });
+        }
       }
     }
 
-    // Local file fallback
+    // Local development fallback only. Existing /uploads files remain served by server.js.
     const ext = path.extname(req.file.originalname) || (isPdf ? '.pdf' : '.png');
     const safeBase = path.basename(req.file.originalname, ext).replace(/[^a-zA-Z0-9_-]/g, '_');
     const fileName = `${Date.now()}_${safeBase}${ext}`;
