@@ -15,6 +15,7 @@ export default function AdminDashboard() {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
+  const [failedAvatarUrl, setFailedAvatarUrl] = useState('');
   const [projectImagePending, setProjectImagePending] = useState(false);
   const [toast, setToast] = useState(null);
 
@@ -99,8 +100,13 @@ export default function AdminDashboard() {
 
   // 1. Profile Handlers
   const handleProfileChange = (field, value) => {
+    if (field === 'avatarUrl') {
+      setFailedAvatarUrl('');
+    }
     setProfile(prev => ({ ...prev, [field]: value }));
   };
+
+  const avatarPreviewFailed = Boolean(profile.avatarUrl) && failedAvatarUrl === profile.avatarUrl;
 
   const handleSaveProfile = async (e) => {
     e.preventDefault();
@@ -131,32 +137,43 @@ export default function AdminDashboard() {
 
   const handleFileUpload = async (file, targetField) => {
     if (!file) return;
-    const savedProfile = profile;
+    const profileBeforeUpload = profile;
+    const isAvatarUpload = targetField === 'avatarUrl';
     setUploading(true);
     try {
       const res = await adminService.uploadFile(file);
-      if (res.url) {
-        const updatedProfile = {
-          ...profile,
-          [targetField]: res.url,
-        };
-        if (targetField === 'avatarUrl') {
-          setSaving(true);
-          const updatedSavedProfile = await adminService.updateProfile(updatedProfile);
-          setProfile(updatedSavedProfile);
-          showToast('Avatar uploaded and saved successfully!');
-        } else {
-          setProfile(updatedProfile);
-          showToast(`File uploaded! URL set to ${targetField}. Click "Save Profile" to save it.`);
-        }
+      if (!res?.url) {
+        throw new Error('Upload completed without a file URL.');
+      }
+
+      const profileWithUploadedFile = {
+        ...profileBeforeUpload,
+        [targetField]: res.url,
+      };
+
+      if (!isAvatarUpload) {
+        setProfile(profileWithUploadedFile);
+        showToast(`File uploaded! URL set to ${targetField}. Click "Save Profile" to save it.`);
+        return;
+      }
+
+      setSaving(true);
+      try {
+        const updatedSavedProfile = await adminService.updateProfile(profileWithUploadedFile);
+        setProfile(updatedSavedProfile);
+        showToast('Avatar uploaded and saved successfully!');
+      } catch (err) {
+        // The file reached Cloudinary, but the profile record still points to the old avatar.
+        showToast(`Avatar uploaded, but profile save failed: ${err.message}. Your saved avatar was not changed.`, 'error');
+      } finally {
+        setSaving(false);
       }
     } catch (err) {
-      // An upload or avatar auto-save failure must not replace the last saved URL.
-      setProfile(savedProfile);
-      showToast('File upload failed: ' + err.message, 'error');
+      // The profile state was not changed before the upload completed, so its saved avatar is preserved.
+      const uploadLabel = isAvatarUpload ? 'Avatar upload failed' : 'File upload failed';
+      showToast(`${uploadLabel}: ${err.message}. Your saved ${isAvatarUpload ? 'avatar' : 'file URL'} was not changed.`, 'error');
     } finally {
       setUploading(false);
-      setSaving(false);
     }
   };
 
@@ -491,7 +508,7 @@ export default function AdminDashboard() {
               </div>
               <button
                 type="submit"
-                disabled={saving}
+                disabled={saving || uploading}
                 className="px-6 py-2.5 rounded-xl bg-[#a3e635] hover:bg-[#bef264] disabled:opacity-50 text-[#08090b] font-bold text-xs font-mono transition-all flex items-center gap-2 shadow-lg shadow-[#a3e635]/20 cursor-pointer"
               >
                 {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Check className="w-4 h-4" />}
@@ -504,20 +521,27 @@ export default function AdminDashboard() {
               <div className="space-y-6">
                 <div className="p-6 rounded-2xl glass-panel border border-white/10 space-y-4 text-center">
                   <div className="relative w-32 h-32 mx-auto rounded-full overflow-hidden border-2 border-[#a3e635]/60 shadow-xl bg-[#141822]">
-                    {profile.avatarUrl ? (
+                    {profile.avatarUrl && !avatarPreviewFailed ? (
                       <img
                         key={profile.avatarUrl}
                         src={resolveAssetUrl(profile.avatarUrl)}
                         alt="Avatar"
                         className="w-full h-full object-cover"
-                        onError={(event) => {
-                          event.currentTarget.style.display = 'none';
-                          showToast('Avatar image could not be loaded. Use a direct image URL.', 'error');
+                        onError={() => {
+                          setFailedAvatarUrl(profile.avatarUrl);
+                          showToast('Avatar preview failed to load. Your saved avatar URL was not changed.', 'error');
                         }}
                       />
                     ) : (
-                      <div className="w-full h-full flex items-center justify-center text-3xl font-bold text-[#a3e635]">
-                        {profile.name?.charAt(0) || 'A'}
+                      <div className="w-full h-full flex flex-col items-center justify-center text-[#a3e635]">
+                        {avatarPreviewFailed ? (
+                          <>
+                            <AlertCircle className="w-7 h-7" />
+                            <span className="mt-1 text-[9px] font-mono">Preview unavailable</span>
+                          </>
+                        ) : (
+                          <span className="text-3xl font-bold">{profile.name?.charAt(0) || 'A'}</span>
+                        )}
                       </div>
                     )}
                   </div>
@@ -530,8 +554,13 @@ export default function AdminDashboard() {
                       <input
                         type="file"
                         accept="image/*"
+                        disabled={uploading || saving}
                         className="hidden"
-                        onChange={(e) => handleFileUpload(e.target.files[0], 'avatarUrl')}
+                        onChange={(e) => {
+                          const file = e.target.files?.[0];
+                          e.target.value = '';
+                          handleFileUpload(file, 'avatarUrl');
+                        }}
                       />
                     </label>
                   </div>

@@ -52,7 +52,10 @@ apiClient.interceptors.response.use(
   (response) => response,
   (error) => {
     const message = error.response?.data?.message || error.message || 'An unexpected error occurred';
-    return Promise.reject(new Error(message));
+    const apiError = new Error(message);
+    apiError.status = error.response?.status;
+    apiError.code = error.response?.data?.code;
+    return Promise.reject(apiError);
   }
 );
 

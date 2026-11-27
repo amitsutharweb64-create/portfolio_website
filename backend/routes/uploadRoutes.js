@@ -50,6 +50,30 @@ const getMissingCloudinaryVariables = () => [
   ['CLOUDINARY_API_SECRET', process.env.CLOUDINARY_API_SECRET],
 ].filter(([, value]) => !isConfiguredValue(value)).map(([name]) => name);
 
+const sanitizeCloudinaryMessage = (message) => {
+  if (typeof message !== 'string' || !message.trim()) {
+    return 'Unknown Cloudinary upload error';
+  }
+
+  return message
+    .replace(/[\r\n\t]+/g, ' ')
+    .replace(
+      /\b(api[_-]?secret|api[_-]?key|signature|token|authorization)\b(\s*(?:[:=]\s*|\s+))(?:"[^"]*"|'[^']*'|[^\s,;&]+)/gi,
+      '$1$2[redacted]'
+    )
+    .replace(
+      /([?&](?:api[_-]?secret|api[_-]?key|signature|token|authorization)=)[^&\s]+/gi,
+      '$1[redacted]'
+    )
+    .trim()
+    .slice(0, 500);
+};
+
+const getCloudinaryHttpStatus = (error) => {
+  const status = Number(error?.http_code);
+  return Number.isInteger(status) && status >= 100 && status <= 599 ? status : 'unknown';
+};
+
 // @desc    Upload image or resume file (Cloudinary in production, local fallback in development)
 // @route   POST /api/upload
 // @access  Private (Admin only)
@@ -72,6 +96,7 @@ router.post('/', protect, upload.single('file'), async (req, res) => {
     if (isProduction && !hasCloudinary) {
       return res.status(503).json({
         success: false,
+        code: 'CLOUDINARY_NOT_CONFIGURED',
         message: `Media upload is unavailable. Configure ${missingCloudinaryVariables.join(', ')} in the hosting dashboard and redeploy.`,
       });
     }
@@ -103,12 +128,16 @@ router.post('/', protect, upload.single('file'), async (req, res) => {
           bytes: result.bytes,
         });
       } catch (cloudErr) {
-        // Do not include provider details or credentials in a response/log.
-        console.error('Cloudinary upload failed. No file was saved locally in production.');
+        const providerStatus = getCloudinaryHttpStatus(cloudErr);
+        const providerMessage = sanitizeCloudinaryMessage(cloudErr?.message);
+
+        // Do not log the provider error object: it can contain request credentials.
+        console.error(`Cloudinary upload failed: status=${providerStatus}; message=${providerMessage}`);
 
         if (isProduction) {
           return res.status(502).json({
             success: false,
+            code: 'CLOUDINARY_UPLOAD_FAILED',
             message: 'Cloudinary could not save this file. Your existing image or resume URL was not changed; please try again.',
           });
         }
